@@ -3,7 +3,120 @@
 &lt;a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/"&gt;
 &lt;img alt="Creative Commons License BY-NC-SA"
 style="border-width:0; margin-bottom:12px;"
-src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png"&gt;&lt;/a&gt;</copyright><lastBuildDate>Fri, 06 Nov 2026 13:05:57 GMT</lastBuildDate><generator>Nikola (getnikola.com)</generator><docs>http://blogs.law.harvard.edu/tech/rss</docs><item><title>Foreshortening of Emitters and Lambert's Cosine Law</title><link>https://kylemdouglass.com/posts/foreshortening-of-emitters-and-lamberts-cosine-law/</link><dc:creator>Kyle M. Douglass</dc:creator><description>&lt;p&gt;In my &lt;a href="https://kylemdouglass.com/posts/a-primer-on-the-mathematics-behind-radiometry/"&gt;last post&lt;/a&gt; I covered some basic mathematics of radiometry. I realized shortly after writing the post that there was still a topic that I did not fully understand but that is central to radiometry and illumination optics in particular: &lt;a href="https://en.wikipedia.org/wiki/Lambert%27s_cosine_law"&gt;Lambert's cosine law&lt;/a&gt;. According to Wikipedia, this law states:&lt;/p&gt;
+src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png"&gt;&lt;/a&gt;</copyright><lastBuildDate>Fri, 18 Dec 2026 15:11:11 GMT</lastBuildDate><generator>Nikola (getnikola.com)</generator><docs>http://blogs.law.harvard.edu/tech/rss</docs><item><title>Paraxial Design of a Bertrand Lens for Fourier Plane Imaging</title><link>https://kylemdouglass.com/posts/paraxial-design-of-a-bertrand-lens-for-fourier-plane-imaging/</link><dc:creator>Kyle M. Douglass</dc:creator><description>&lt;p&gt;Recent work in the lab has required me to perform quantitative imaging of the back focal plane (BFP) of a microscope objective. Traditionally, one uses a &lt;a href="https://en.wikipedia.org/wiki/Phase_telescope"&gt;Bertrand lens&lt;/a&gt; to do this. A Bertrand lens is really nothing fancy; it's just an extra lens inserted into the optical path of the microscope that forms an image of the BFP in the eyepiece or on the camera, rather than the sample. Microscopists often use one to align the annulus and phase rings for phase contrast imaging.&lt;/p&gt;
+&lt;p&gt;The microscope in question is a Zeiss Axio Observer 7. As it turns out, this task is harder than I expected for a few reasons:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;The microscope has a built-in Bertrand lens, but it images the BFP only through the eyepiece; I need a camera for quantitative imaging&lt;/li&gt;
+&lt;li&gt;The only unused camera port is the phototube right behind the eyepiece binoculars&lt;/li&gt;
+&lt;li&gt;I have limited space to work due to a live cell incubator built around the body of the microscope&lt;/li&gt;
+&lt;li&gt;The exact optical path is unknown to me&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Regardless, I need the measurements and decided that this would be a fun side project that should be easily accomplished in a few days of work.&lt;/p&gt;
+&lt;h2&gt;Possible Solutions to the Problem&lt;/h2&gt;
+&lt;p&gt;I approached the problem by first listing a few possible solutions.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Build a 4f system onto the side port.&lt;/strong&gt; This is probably the immediate solution that comes to mind to people working in optics labs, but in my case it's not a good one. The microscope is frequently used, so it can't be put out of commission for more than a day. I'd still need to swap in a camera between the 4f lenses to image the BFP and remove it to image the sample, and I don't really have enough space to build something big. Furthermore, I'd have to somehow make the whole setup light-tight. Overall, this approach brings along a lot of additional problems with it.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Attach a smart phone camera to the eyepiece and use the built-in Bertrand lens.&lt;/strong&gt; This one is appealing because it seems simple. But I didn't want to design a mechanical coupler to mount the phone to the eyepiece and iterate over refinements. Anyone who has tried to use their phone to image through an eyepiece knows it can be a pain to match the eyepiece pupil to the phone's camera. Plus, I don't know whether it's possible to adjust the settings on a phone's sensor so that intensity measurements are linear over signal levels. This means I'd have to attach a spare USB camera to the assembly instead, which isn't a big deal but is still worth considering.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Attach a camera to the binocular without an eyepiece.&lt;/strong&gt; With the eyepiece removed one can directly view the pupil by eye, and it's easier to attach a camera to the binocular head. But a sensor would still require a lens, and the image of the pupil is probably too small for quantitative imaging.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Build a Bertrand lens and sensor assembly and attach it to the phototube.&lt;/strong&gt; This is the approach I decided upon, mostly because I can use standard optomechanics to build the assembly directly onto a port that's already intended for a camera. Plus, the vertical orientation of the phototube affords about 15 or 16 cm of depth before I hit the ceiling of the incubator.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3&gt;Back focal plane, pupil plane, or Fourier plane?&lt;/h3&gt;
+&lt;p&gt;Before proceeding, I think it's a good idea to clear up some confusion between similar terms. I often see BFP and pupil used interchangeably in microscopy, but these aren't really the same thing. The BFP is the plane where parallel rays leaving the sample are brought to a focus. The pupil, on the other hand, corresponds to the objective's aperture stop. It is the aperture (or image of the aperture) that most limits the angle of the &lt;a href="https://spie.org/publications/spie-publication-resources/optipedia-free-optics-information/pm92_161_marginal_chief_rays"&gt;marginal ray&lt;/a&gt;. Now, the two are colocated &lt;strong&gt;in the paraxial limit and when the objective lens is object-space telecentric;&lt;/strong&gt; most modern objectives are object-space telecentric by design. At high NA, which is the case for most of the imaging that I am concerned with, the pupil changes shape and position across the field, and the focal plane becomes a curved surface&lt;sup id="fnref:1"&gt;&lt;a class="footnote-ref" href="https://kylemdouglass.com/posts/paraxial-design-of-a-bertrand-lens-for-fourier-plane-imaging/#fn:1"&gt;1&lt;/a&gt;&lt;/sup&gt;. So asking whether the pupil and BFP are in the same axial plane becomes a bit ambiguous.&lt;/p&gt;
+&lt;p&gt;My application is primarily about resolving the angular spectrum components emitted from the sample. For this reason and the ambiguity above, I choose the term Fourier plane to refer to the plane I wish to image for the rest of this post. It is, for practical purposes, the same as the objective's BFP.&lt;/p&gt;
+&lt;h2&gt;The Paraxial Model&lt;/h2&gt;
+&lt;p&gt;The primary consideration in this design is where to put the Bertrand lens and the camera. To better understand the problem, I've made the following illustration of the paraxial design of the Fourier plane imaging system. &lt;strong&gt;The illustration is not drawn to scale.&lt;/strong&gt;&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src="https://kylemdouglass.com/images/bertrand-lens-design.png"&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;Positive lenses are drawn as vertical lines capped by arrowheads, and their focal lengths \( f_i \) are drawn as thin, horizontal arrows. The sample/image and Fourier conjugate planes are the dotted and dashed vertical lines, respectively. The intermediate Fourier plane is drawn in gray to denote that, in this example, it is a virtual image.&lt;/p&gt;
+&lt;p&gt;The purpose of this system is to form an image of the objective's Fourier plane on the sensor.&lt;/p&gt;
+&lt;p&gt;The distance between the objective and tube lenses is, in general, not equal to the sum of their focal lengths in a widefield microscope. This is denoted by the variable \( z_o \), which represents the distance between their focal points. &lt;/p&gt;
+&lt;p&gt;As a result of this configuration, a (possibly virtual) image of the Fourier plane is formed a distance \( z_p \) from the tube lens image plane. The Bertrand lens then forms a real image of the Fourier plane image on the sensor a distance \( z_p' \) from its back focal plane.&lt;/p&gt;
+&lt;h3&gt;Intermediate Fourier Plane Location&lt;/h3&gt;
+&lt;p&gt;The thin lens equation determines the location of the intermediate image of the Fourier plane, \( z_p \). First, let \( s = f_{TL} + z_o \) represent the distance of the objective's Fourier plane from the tube lens. \( z_o \) is negative in the illustration. Its image is formed at a distance&lt;/p&gt;
+&lt;p&gt;$$\begin{eqnarray}
+s' &amp;amp;=&amp;amp; \left( \frac{1}{f_{TL}} - \frac{1}{s}\right)^{-1} \\
+   &amp;amp;=&amp;amp; \left( \frac{1}{f_{TL}} - \frac{1}{f_{TL} + z_o}\right)^{-1}
+\end{eqnarray}$$&lt;/p&gt;
+&lt;p&gt;from the tube lens. As a sanity check, the focal planes overlap when \( z_o = 0 \) and the image of the Fourier plane is formed at infinity.&lt;/p&gt;
+&lt;p&gt;Next, the distance (relative to the tube lens) between the intermediate sample and Fourier image planes, \( z_p \), is determined by the equation&lt;/p&gt;
+&lt;p&gt;$$\begin{eqnarray}
+s' &amp;amp;=&amp;amp; f_{TL} + z_p \\
+\left( \frac{1}{f_{TL}} - \frac{1}{f_{TL} + z_o}\right)^{-1} &amp;amp;=&amp;amp; f_{TL} + z_p
+\end{eqnarray}$$&lt;/p&gt;
+&lt;p&gt;or&lt;/p&gt;
+&lt;p&gt;$$\begin{eqnarray}
+z_p &amp;amp;=&amp;amp; \left( \frac{1}{f_{TL}} - \frac{1}{f_{TL} + z_o}\right)^{-1} - f_{TL} \\
+    &amp;amp;=&amp;amp; f_{TL}^2 / z_o. 
+\end{eqnarray}$$&lt;/p&gt;
+&lt;p&gt;so that the intermediate Fourier plane image is located at a distance \( f_{TL}^2 / z_o \) from the intermediate sample plane image.&lt;/p&gt;
+&lt;h3&gt;Final Fourier Plane Image Location&lt;/h3&gt;
+&lt;p&gt;The location of the last Fourier plane conjugate image is determined by reapplying the thin lens equation, this time using the intermediate Fourier plane image as the object and the Bertrand lens focal length. Let \( z_B \) represent the distance from the focal plane of the tube lens to the focal plane of the Bertrand lens. In this sense, \(z_B \) is analogous to \( z_o \), but for the tube lens/Bertrand lens spacing. Then the object distance for the Bertrand lens is \( f_B + z_B - z_p \). The image location after the Bertrand lens is&lt;/p&gt;
+&lt;p&gt;$$
+f_B + z_p' = \left[ \frac{1}{f_B} - \frac{1}{ f_B + z_B - z_p } \right]^{-1}.
+$$&lt;/p&gt;
+&lt;p&gt;Solving for \( z_p' \) and substituting in the previous expression for \( z_p \), I find&lt;/p&gt;
+&lt;p&gt;$$
+z_p' = \frac{f_B^2}{z_B - f_{TL}^2 / z_o}.
+$$&lt;/p&gt;
+&lt;h3&gt;Magnification&lt;/h3&gt;
+&lt;p&gt;The magnification of the Fourier plane on the sensor is the product of the intermediate magnifications.&lt;/p&gt;
+&lt;p&gt;$$
+M_1 = -\frac{f_{TL} + z_p}{f_{TL} + z_o}
+$$&lt;/p&gt;
+&lt;p&gt;Substitute in \( z_p = f_{TL}^2 / z_o \) and reduce to get&lt;/p&gt;
+&lt;p&gt;$$
+M_1 = -\frac{f_{TL}}{z_o}.
+$$&lt;/p&gt;
+&lt;p&gt;Similarly, the magnification of the virtual, intermediate Fourier plane image by the Bertrand lens is&lt;/p&gt;
+&lt;p&gt;$$
+M_2 = -\frac{f_B}{z_B - z_p}.
+$$&lt;/p&gt;
+&lt;p&gt;The total magnification after simplification is a function of both \( z_o \) and \( z_B \).&lt;/p&gt;
+&lt;p&gt;$$
+M = \frac{f_{TL} f_B}{z_o z_B - f_{TL}^2}
+$$&lt;/p&gt;
+&lt;h2&gt;The Paraxial Design&lt;/h2&gt;
+&lt;h3&gt;Constraints&lt;/h3&gt;
+&lt;h4&gt;System Length&lt;/h4&gt;
+&lt;p&gt;Ok, so I have a paraxial model of the Bertrand lens assembly, including where to put the sensor and the overall magnification of the Fourier plane. But how exactly can this model help me?&lt;/p&gt;
+&lt;p&gt;First, consider that there is only about 15 or 16 cm of depth in which the assembly can fit.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img width="50%" src="https://kylemdouglass.com/images/phototube-working-depth.jpg"&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;Second, I don't actually know the objective/tube lens separation distance, meaning that \( z_o \) is unknown.&lt;/p&gt;
+&lt;p&gt;The approach I will take is to pick focal lengths of commonly available lenses for \( f_B \) and estimate the assembly length over a range of plausible objective/tube lens separations.&lt;/p&gt;
+&lt;p&gt;The distance from the intermediate image plane to the sensor is&lt;/p&gt;
+&lt;p&gt;$$L = z_B + 2f_B + z_p', \qquad z_p' = \frac{f_B^2}{z_B - z_p}.$$&lt;/p&gt;
+&lt;p&gt;\( z_B \), the distance from the intermediate sample image plane to the front focal plane of the Bertrand lens, is assumed 0 for now. It should also determine higher order performance metrics, such as aberrations and vignetting, so I will look into varying it later.&lt;/p&gt;
+&lt;h4&gt;Image Size&lt;/h4&gt;
+&lt;p&gt;Next, I'd like to know how large the Fourier plane image is so that I can select an appropriate sensor. I really like the &lt;a href="https://www.raspberrypi.com/products/raspberry-pi-high-quality-camera/"&gt;Raspberry Pi High Quality Camera&lt;/a&gt; and will use it for this project because I keep several on hand. The chip's short side has a length of 4.71 mm, so I need the image to be less than this size.&lt;/p&gt;
+&lt;p&gt;The real diameter of the objective's Fourier plane is \( D = 2 \text{NA} f_{TL} / M_{OBJ} \), where \( \text{NA} \) is the numerical aperture and \( M_{OBJ} \) the magnification of the objective. I will be using a 63x, 1.4 NA objective in this project. Zeiss tube lenses have a focal length of 165 mm.&lt;/p&gt;
+&lt;h3&gt;The Results&lt;/h3&gt;
+&lt;p&gt;Below is a plot of the paraxial system length vs. \( z_p \) for Bertrand lenses of two different focal lengths. I chose \( z_p \) instead of \( z_o \) because I don't know what relay lenses are present in the system and because \( z_p \) is measurable from the phototube port. (Though the measurement requires me to have already built the assembly. Chicken and egg, I suppose.) The range covers virtual images only. At \( z_p = -165 \) mm the objective's Fourier plane lies at the tube lens, and as \( z_p \to -\infty \) the objective and tube lens focal planes coincide.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src="https://kylemdouglass.com/images/bertrand-lens-system-length.png"&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;And what follows is a plot of the ratio of the Fourier plane image's diameter to the length of the short side of the chip for two different values of the Bertrand lens position. At \( z_B = 0 \), the magnification is a constant and not terribly interesting.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src="https://kylemdouglass.com/images/bertrand-lens-magnification.png"&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;Clearly the 50 mm lens satisfies the system length requirements and has about 3 cm to 5 cm of tolerance to accommodate real lens thicknesses, the camera, and the C-mount offset distance of 17.5 mm from the tube adapter's flange. The 75 mm lens, on the other hand, leads to assemblies that are too long. Even if I reduce \( z_B \), the assembly almost certainly will not fit across the full range of possible values for the objective/tube lens offset when I take into account the C-mount image plane offset and real component thicknesses.&lt;/p&gt;
+&lt;p&gt;In terms of magnification, the 75 mm lens is slightly better because it produces larger images, but the 50 mm lens still spans about half the chip's short side and leaves a lot of room for adjustments.&lt;/p&gt;
+&lt;h2&gt;Conclusion&lt;/h2&gt;
+&lt;p&gt;I will go with a 50 mm Bertrand lens for this design because the 75 mm lens likely won't fit. The main uncertainty now is how this lens will perform in a real design. 50 mm is not a long focal length, so I anticipate both geometric and chromatic aberrations to be significant. I also would like to check the real system length before building the assembly to ensure it can fit within the available space.&lt;/p&gt;
+&lt;div class="footnote"&gt;
+&lt;hr&gt;
+&lt;ol&gt;
+&lt;li id="fn:1"&gt;
+&lt;p&gt;See Figure 2 of the excellent paper entitled "Comparative analysis of imaging configurations and objectives for Fourier microscopy" &lt;a href="https://doi.org/10.48550/arXiv.1507.04037"&gt;https://doi.org/10.48550/arXiv.1507.04037&lt;/a&gt; &lt;a class="footnote-backref" href="https://kylemdouglass.com/posts/paraxial-design-of-a-bertrand-lens-for-fourier-plane-imaging/#fnref:1" title="Jump back to footnote 1 in the text"&gt;↩&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/div&gt;</description><category>lens design</category><category>microscopy</category><guid>https://kylemdouglass.com/posts/paraxial-design-of-a-bertrand-lens-for-fourier-plane-imaging/</guid><pubDate>Fri, 18 Dec 2026 15:10:37 GMT</pubDate></item><item><title>Foreshortening of Emitters and Lambert's Cosine Law</title><link>https://kylemdouglass.com/posts/foreshortening-of-emitters-and-lamberts-cosine-law/</link><dc:creator>Kyle M. Douglass</dc:creator><description>&lt;p&gt;In my &lt;a href="https://kylemdouglass.com/posts/a-primer-on-the-mathematics-behind-radiometry/"&gt;last post&lt;/a&gt; I covered some basic mathematics of radiometry. I realized shortly after writing the post that there was still a topic that I did not fully understand but that is central to radiometry and illumination optics in particular: &lt;a href="https://en.wikipedia.org/wiki/Lambert%27s_cosine_law"&gt;Lambert's cosine law&lt;/a&gt;. According to Wikipedia, this law states:&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;the observed radiant intensity or luminous intensity from an ideal diffusely reflecting surface or ideal diffuse radiator is directly proportional to the cosine of the angle θ between the observer's line of sight and the surface normal; I = I0 cos θ.&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -961,159 +1074,4 @@ k_S &amp;amp;=&amp;amp; \Delta k_x L \\
 &lt;p&gt;It looks like Flir's Mono16 format rescales the camera's output onto the interval [0, 65535] by introducing "gaps" between the numbers equal to 2^16 - 2^N where N is the bit-depth of the camera's ADC.&lt;/p&gt;
 &lt;p&gt;But wait just a moment. Above I said that 4 bits in the Mono16 are zero, but I assumed that these were the most significant bits. If the least significant bits are the zero padding, then the allowed pixel values would be, for example, 
 &lt;code&gt;0000 0000 = 0&lt;/code&gt;, &lt;code&gt;0001 0000 = 16&lt;/code&gt;, &lt;code&gt;0010 0000 = 32&lt;/code&gt;, &lt;code&gt;0011 0000 = 48&lt;/code&gt;, etc. (Here I ignored the first 8 bits for clarity.)&lt;/p&gt;
-&lt;p&gt;So it appears that Flir is indeed padding the 12-bit ADC data with 0's in its Mono16 format. But, somewhat counter-intuitively, &lt;em&gt;it is the four least significant bits that are the zero padding.&lt;/em&gt; I say this is counter-intuitive because I have another camera that pads the most significant bits, so that the maximum pixel value is really 2^N - 1, with N being the ADC's bit-depth.&lt;/p&gt;</description><category>cameras</category><category>computer vision</category><guid>https://kylemdouglass.com/posts/the-mono16-format-and-flir-cameras/</guid><pubDate>Tue, 27 Aug 2024 12:15:36 GMT</pubDate></item><item><title>Automated Testing of Simulation Code via Hypothesis Testing</title><link>https://kylemdouglass.com/posts/testing-simulation-code/</link><dc:creator>Kyle M. Douglass</dc:creator><description>&lt;h2&gt;Missing a Theory of Testing for Scientific Code&lt;/h2&gt;
-&lt;p&gt;If you search the Internet for resources on the theory of testing code, you will find information about the different types of tests and how to write them. You will also find that it is generally accepted among programmers that good code is tested and bad code is not. The problem for scientists and engineers, however, is that the theory concerning the testing of computer code was developed primarily by programmers that work on systems that model business processes. There is little theory on how, for example, to test the outcome of physics simulations. To further exacerbate the problem, scientific programmers feel obliged to write tests without the guidance of such a theory because of the imperative to test their code. This leads to convoluted tests that are difficult to understand and maintain.&lt;/p&gt;
-&lt;h3&gt;Scientific Code is Different&lt;/h3&gt;
-&lt;p&gt;Code that models business processes is based on explicit rules that are developed from a set of requirements. An example of a rule that a business system might follow is "If a customer has ordered an item and has not paid, then send her an invoice."&lt;/p&gt;
-&lt;p&gt;To test the above rule, we write out all the possible cases and write a test for each one. For example:&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;A customer orders an item without paying. Expected result: an invoice is sent.&lt;/li&gt;
-&lt;li&gt;A customer orders an item and pays at the time of checkout: Expected result: no invoice is sent.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;I have found that a good way to identify test cases in business logic is to look for if/else statements in a rule. Each branch of the statement should be a different test.&lt;/p&gt;
-&lt;p&gt;Now let's consider a physics simulation. I am an optical engineer, so I will use an example from optics. One thing I have often done in my work is to simulate the image formation process of a lens system, including the noise imparted by the camera. A simple model of a CMOS camera pixel is one that takes an input signal in photons, adds shot noise, converts it to photoelectrons, adds dark noise, and then converts the electron signal into analog-to-digital units. Schematically:&lt;/p&gt;
-&lt;div class="code"&gt;&lt;pre class="code literal-block"&gt;&lt;span class="n"&gt;photons&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;--&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;electrons&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;--&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;ADUs&lt;/span&gt;
-&lt;/pre&gt;&lt;/div&gt;
-
-&lt;p&gt;A simplified Python code snippet that models this process, including noise, is below. An instance of the camera class has a method called &lt;code&gt;snap&lt;/code&gt; that takes input array of photons and converts it to ADUs.&lt;/p&gt;
-&lt;div class="code"&gt;&lt;pre class="code literal-block"&gt;&lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;dataclasses&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;dataclass&lt;/span&gt;
-
-&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;numpy&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;as&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;np&lt;/span&gt;
-
-
-&lt;span class="nd"&gt;@dataclass&lt;/span&gt;
-&lt;span class="k"&gt;class&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nc"&gt;Camera&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
-    &lt;span class="n"&gt;baseline&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="nb"&gt;int&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="mi"&gt;100&lt;/span&gt;  &lt;span class="c1"&gt;# ADU&lt;/span&gt;
-    &lt;span class="n"&gt;bit_depth&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="nb"&gt;int&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="mi"&gt;12&lt;/span&gt;
-    &lt;span class="n"&gt;dark_noise&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="nb"&gt;float&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="mf"&gt;6.83&lt;/span&gt;  &lt;span class="c1"&gt;# e-&lt;/span&gt;
-    &lt;span class="n"&gt;gain&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="nb"&gt;float&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="mf"&gt;0.12&lt;/span&gt;  &lt;span class="c1"&gt;# ADU / e-&lt;/span&gt;
-    &lt;span class="n"&gt;quantum_efficiency&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="nb"&gt;float&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="mf"&gt;0.76&lt;/span&gt;
-    &lt;span class="n"&gt;well_capacity&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="nb"&gt;int&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="mi"&gt;32406&lt;/span&gt;  &lt;span class="c1"&gt;# e-&lt;/span&gt;
-    &lt;span class="n"&gt;rng&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="n"&gt;np&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;random&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;Generator&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;np&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;random&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;default_rng&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt;
-
-    &lt;span class="k"&gt;def&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;snap&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="bp"&gt;self&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;signal&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
-        &lt;span class="c1"&gt;# Simulate shot noise and convert to electrons&lt;/span&gt;
-        &lt;span class="n"&gt;photoelectrons&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="bp"&gt;self&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;rng&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;poisson&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;
-            &lt;span class="bp"&gt;self&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;quantum_efficiency&lt;/span&gt; &lt;span class="o"&gt;*&lt;/span&gt; &lt;span class="n"&gt;signal&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;size&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="n"&gt;signal&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;shape&lt;/span&gt;
-        &lt;span class="p"&gt;)&lt;/span&gt;
-
-        &lt;span class="c1"&gt;# Add dark noise&lt;/span&gt;
-        &lt;span class="n"&gt;electrons&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;(&lt;/span&gt;
-            &lt;span class="bp"&gt;self&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;rng&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;normal&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;scale&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="bp"&gt;self&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;dark_noise&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;size&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="n"&gt;photoelectrons&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;shape&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
-            &lt;span class="o"&gt;+&lt;/span&gt; &lt;span class="n"&gt;photoelectrons&lt;/span&gt;
-        &lt;span class="p"&gt;)&lt;/span&gt;
-
-        &lt;span class="c1"&gt;# Clip to the well capacity to model electron saturation&lt;/span&gt;
-        &lt;span class="n"&gt;electrons&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;np&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;clip&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;electrons&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="bp"&gt;self&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;well_capacity&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
-
-        &lt;span class="c1"&gt;# Convert to ADU&lt;/span&gt;
-        &lt;span class="n"&gt;adu&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;electrons&lt;/span&gt; &lt;span class="o"&gt;*&lt;/span&gt; &lt;span class="bp"&gt;self&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;gain&lt;/span&gt; &lt;span class="o"&gt;+&lt;/span&gt; &lt;span class="bp"&gt;self&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;baseline&lt;/span&gt;
-
-        &lt;span class="c1"&gt;# Clip to the bit depth to model ADU saturation&lt;/span&gt;
-        &lt;span class="n"&gt;adu&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;np&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;clip&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;adu&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="mi"&gt;2&lt;/span&gt; &lt;span class="o"&gt;**&lt;/span&gt; &lt;span class="bp"&gt;self&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;bit_depth&lt;/span&gt; &lt;span class="o"&gt;-&lt;/span&gt; &lt;span class="mi"&gt;1&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
-
-        &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="n"&gt;adu&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;astype&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;np&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;uint16&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
-&lt;/pre&gt;&lt;/div&gt;
-
-&lt;p&gt;How can we test this code? In this case, there are no if/else statements to help us identify test cases. Some possible solutions are:&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;
-&lt;p&gt;An expert can review it. But what if we don't have an expert? Or, if you are an expert, how do we know that we haven't made a mistake? I have worked professionally as both an optical and a software engineer and I can tell you that I make coding mistakes many times a day. And what if the simulation is thousands of lines of code? This solution, though useful, cannot be sufficient for testing.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Compute what the results ought to be for a given set of inputs. Rules like "If the baseline is 100, and the bit depth is 12, etc., then the output is 542 ADU" are not that useful here because the output is random.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Evaluate the code and manually check that it produces the desired results. This is similar to expert review. The problem with this approach is that you would need to recheck the code every time a change is made. One of the advantages of testing business logic is that the tests can be automated. It would be advantageous to preserve automation in testing scientific code.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;We could always fix the value of the seed for the random number generator to at least make the test deterministic, but then we would not know whether the variation in the simulation output is what we would expect from run-to-run. I'm also unsure whether the same seed produces the same results across different hardware architectures. Since the simulation is non-deterministic at its core, it would be nice to include this attribute within the test case.&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ol&gt;
-&lt;h2&gt;Automated Testing of Simulation Results via Hypothesis Testing&lt;/h2&gt;
-&lt;p&gt;The solution that I have found to the above-listed problems is derived from ideas that I learned in a class on quality control that I took in college. In short, we run the simulation a number of times and compute one or more statistics from the results. The statistics are compared to their theoretical values in a hypothesis test, and, if the result is outside of a given tolerance, the test fails. If the probability of failure is made small enough, then a failure of the test &lt;strong&gt;practically&lt;/strong&gt; indicates an error in the simulation code rather than a random failure due to the stochastic output.&lt;/p&gt;
-&lt;h3&gt;Theoretical Values for Test Statistics&lt;/h3&gt;
-&lt;p&gt;In the example of a CMOS camera, both the theoretical mean and the variance of a pixel are known. The &lt;a href="https://www.emva.org/standards-technology/emva-1288/"&gt;EMVA 1288 Linear Model&lt;/a&gt; states that&lt;/p&gt;
-&lt;p&gt;$$ \mu_y = K \left( \eta \mu_p + \mu_d \right) + B $$&lt;/p&gt;
-&lt;p&gt;where \( \mu_y \) is the mean ADU count, \( K \) is the gain, \( \eta \) is the quantum efficiency, \( \mu_p \) is the mean photon count, \( \mu_d \) is the mean dark noise, and \( B \) is the baseline value, i.e. the average ADU count under no illumination. Likewise, the variance of the pixel describes the noise:&lt;/p&gt;
-&lt;p&gt;$$ \sigma_y = \sqrt{K^2 \sigma_d^2 + \sigma_q^2 + K \left( \mu_y - B \right)} $$&lt;/p&gt;
-&lt;p&gt;where \( \sigma_y \) is the standard deviation of the ADU counts, \( \sigma_d^2 \) is the dark noise variance, and \( \sigma_q^2 = 1 / 12 \, \text{ADU} \) is the quantization noise, i.e. the noise from converting an analog voltage into discrete ADU values.&lt;/p&gt;
-&lt;h3&gt;Hypothesis Testing&lt;/h3&gt;
-&lt;p&gt;We can formulate a hypothesis test for each test statistic. The test for each is:&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;&lt;strong&gt;Null hypothesis :&lt;/strong&gt; the simulation statistics and the theoretical values are the same&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Alternative hypothesis :&lt;/strong&gt; the simulation statistics and the theoretical values are different&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;Let's first focus on the mean pixel values. To perform this hypothesis test, I ran the simulation code a number of times. For convenience, I chose an input signal of 1000 photons. Here's the resulting histogram:&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://kylemdouglass.com/images/camera-mean-adus.png"&gt;&lt;/p&gt;
-&lt;p&gt;The mean of this distribution is 190.721 ADU and the standard deviation is 3.437 ADU. The theoretical values are 191.2 ADU and 3.420 ADU, respectively. Importantly, if I re-run the simulation, then I get a different histogram because the simulation's output is random.&lt;/p&gt;
-&lt;p&gt;The above histogram is called the &lt;strong&gt;sampling distribution of the mean&lt;/strong&gt;, and its width is proportional to the &lt;strong&gt;standard error of the mean&lt;/strong&gt;. (&lt;em&gt;Edit 2024/05/30&lt;/em&gt; Actually, I think I am wrong here. This is not the sampling distribution of the mean. To get it we would need to repeat the above experiment a number of times and compute the mean each time, much like I do in the following section. The set of all means from doing so would be its sampling distribution. Fortunately, the estimate of the confidence intervals in what follows should still hold because the sampling distribution of the mean tends to a normal distribution for large \(N \), and this allows for the expression in the equation that follows.)&lt;/p&gt;
-&lt;h4&gt;Hypothesis Testing of the Mean Pixel Value&lt;/h4&gt;
-&lt;p&gt;To perform the hypthosesis test on the mean, I build a confidence interval around the simulated value using the following formula:&lt;/p&gt;
-&lt;p&gt;$$ \mu_y \pm X \frac{s}{\sqrt{N}} $$&lt;/p&gt;
-&lt;p&gt;Here \( s \) is my estimated standard deviation (3.437 ADU in the example above), and \( N = 10,000 \) is the number of simulated values. Their ratio \( \frac{s}{\sqrt{N}} \) is an estimate of the &lt;strong&gt;standard error of the mean&lt;/strong&gt;. \( X \) is a proportionality factor that is essentially a tolerance on how close the simulated value must be to the theoretical one to be considered "equal". A larger tolerance means that it is less likely that the hypothesis test will fail, but I am less certain that the value of the simulation is exactly equal to the theoretical value.&lt;/p&gt;
-&lt;p&gt;If this looks familiar, it should. In introductory statistics classes, this approach is called &lt;a href="https://en.wikipedia.org/wiki/Student%27s_t-test"&gt;Student's one sample t-test&lt;/a&gt;. In the t-test, the value for \( X \) is denoted as \( t \) and depends on the desired confidence level and on the number of data points in the sample. (Strictly speaking, it's the number of data points minus 1.)&lt;/p&gt;
-&lt;p&gt;As far as I can tell there's no rule for selecting a value of \( X \); rather, it's a free parameter. I often choose 3. Why? Well, if the sampling distribution is approximately normally distributed, and the number of sample points is large, then the theoretical mean should lie within 3 standard errors of the simulated one approximately 99.7% of the time &lt;strong&gt;if the algorithm is correct.&lt;/strong&gt; Alternatively, this means that a correct simulation will produce a result that is more than three standard errors from the theoretical mean about every 1 out of 370 test runs.&lt;/p&gt;
-&lt;h4&gt;Hypothesis Testing of the Noise&lt;/h4&gt;
-&lt;p&gt;Recall that standard deviation of pixel values is a measure of the noise. The approach to testing it remains the same as before. We write the confidence interval as&lt;/p&gt;
-&lt;p&gt;$$ \sigma_y \pm X \left( s.e. \right) $$&lt;/p&gt;
-&lt;p&gt;where we have \( s.e. \) as the standard error of the standard deviation. If the simulated standard deviation is outside this interval, then we reject the null hypothesis and fail the test.&lt;/p&gt;
-&lt;p&gt;Now, how do we calculate the standard error of the standard deviation? Unlike with the mean value, we have only one value for the standard deviation of the pixel values. Furthermore, there doesn't seem to be a simple formula for the standard error of the variance or standard error of the standard deviation. (I looked around the Math and Statistics Stack Exchanges, but what I did find produced standard errors that were way too large.)&lt;/p&gt;
-&lt;p&gt;Faced with this problem, I have two options:&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;run the simulation a number of times to get a distribution of standard deviations&lt;/li&gt;
-&lt;li&gt;draw pixel values from the existing simulation data &lt;strong&gt;with replacement&lt;/strong&gt; to estimate the sampling distribution. This approach is known as &lt;a href="https://en.wikipedia.org/wiki/Bootstrapping_(statistics)"&gt;bootstrapping&lt;/a&gt;.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;In this situation, both are valid approaches because the simulation runs quite quickly. However, if the simulation is slow, bootstrapping might be desirable because resampling the simulated data is relatively fast.&lt;/p&gt;
-&lt;p&gt;I provide below a function that makes a bootstrap estimate of the standard error of pixel values to give you an idea of how this works. It draws &lt;code&gt;n&lt;/code&gt; samples from the simulated pixel values with replacement and places the results in the rows of an array. Then, the standard devation of each row is computed. Finally, since the standard error is the standard deviation of the sampling distribution, the standard deviation of resampled standard deviations is computed and returned.&lt;/p&gt;
-&lt;div class="code"&gt;&lt;pre class="code literal-block"&gt;&lt;span class="k"&gt;def&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;se_std&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;data&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;n&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="mi"&gt;1000&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="o"&gt;-&amp;gt;&lt;/span&gt; &lt;span class="nb"&gt;float&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
-    &lt;span class="n"&gt;samples&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;np&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;random&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;choice&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;data&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;ravel&lt;/span&gt;&lt;span class="p"&gt;(),&lt;/span&gt; &lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;n&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;data&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;size&lt;/span&gt;&lt;span class="p"&gt;),&lt;/span&gt; &lt;span class="n"&gt;replace&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="kc"&gt;True&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
-    &lt;span class="n"&gt;std_sampling_distribution&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;samples&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;axis&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="mi"&gt;1&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
-
-    &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="n"&gt;np&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;std_sampling_distribution&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
-&lt;/pre&gt;&lt;/div&gt;
-
-&lt;p&gt;Of course, the value of &lt;code&gt;n&lt;/code&gt; in the function above is arbitrary. From what I can tell, setting &lt;code&gt;n&lt;/code&gt; to be the size of the data is somewhat standard practice.&lt;/p&gt;
-&lt;h4&gt;Automated Hypothesis Testing&lt;/h4&gt;
-&lt;p&gt;At this point, we can calculate the probability that the mean and standard deviation of the simulated pixel values will lie farther than some distance from their theoretical values. This means that we know roughly how often a test will fail due to pure luck.&lt;/p&gt;
-&lt;p&gt;To put these into an automated test function, we need only translate the two hypotheses into an assertion. The null hypothesis should correspond to the argument of the assertion being true; the alternative hypothesis corresponds to a false argument.&lt;/p&gt;
-&lt;div class="code"&gt;&lt;pre class="code literal-block"&gt;&lt;span class="n"&gt;TOL&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="mi"&gt;3&lt;/span&gt;
-
-&lt;span class="k"&gt;def&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;test_cmos_camera&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;camera&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
-    &lt;span class="n"&gt;num_pixels&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="mi"&gt;32&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="mi"&gt;32&lt;/span&gt;
-    &lt;span class="n"&gt;mean_photons&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="mi"&gt;100&lt;/span&gt;
-    &lt;span class="n"&gt;photons&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;mean_photons&lt;/span&gt; &lt;span class="o"&gt;*&lt;/span&gt; &lt;span class="n"&gt;np&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;ones&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;num_pixels&lt;/span&gt;&lt;span class="p"&gt;))&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;astype&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;np&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;uint8&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
-    &lt;span class="n"&gt;expected_mean&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="mf"&gt;191.2&lt;/span&gt;
-    &lt;span class="n"&gt;expected_std&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="mf"&gt;3.42&lt;/span&gt;
-
-    &lt;span class="n"&gt;img&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;camera&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;snap&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;photons&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
-
-    &lt;span class="n"&gt;tol_mean&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;TOL&lt;/span&gt; &lt;span class="o"&gt;*&lt;/span&gt; &lt;span class="n"&gt;img&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt; &lt;span class="o"&gt;/&lt;/span&gt; &lt;span class="n"&gt;np&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;sqrt&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;num_pixels&lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt; &lt;span class="o"&gt;*&lt;/span&gt; &lt;span class="n"&gt;num_pixels&lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="mi"&gt;1&lt;/span&gt;&lt;span class="p"&gt;])&lt;/span&gt;
-    &lt;span class="n"&gt;tol_std&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;TOL&lt;/span&gt; &lt;span class="o"&gt;*&lt;/span&gt; &lt;span class="n"&gt;se_std&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;img&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
-
-    &lt;span class="k"&gt;assert&lt;/span&gt; &lt;span class="n"&gt;np&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;isclose&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;img&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;mean&lt;/span&gt;&lt;span class="p"&gt;(),&lt;/span&gt; &lt;span class="n"&gt;expected_mean&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;atol&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="n"&gt;tol_mean&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
-    &lt;span class="k"&gt;assert&lt;/span&gt; &lt;span class="n"&gt;np&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;isclose&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;img&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;std&lt;/span&gt;&lt;span class="p"&gt;(),&lt;/span&gt; &lt;span class="n"&gt;expected_std&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;atol&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="n"&gt;tol_std&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
-&lt;/pre&gt;&lt;/div&gt;
-
-&lt;p&gt;With a &lt;code&gt;TOL&lt;/code&gt; value of 3 and with the sampling distributions being more-or-less normally distributed, each assertion should fail about 1 / 370 times because the area in the tails of the distribution beyond three standard errors is 1 / 370. We can put this test into our test suite and continuous integration (CI) system and run it automatically using whatever tools we wish, e.g. GitHub Actions and pytest.&lt;/p&gt;
-&lt;h2&gt;Discussion&lt;/h2&gt;
-&lt;h3&gt;Non-deterministic Tests&lt;/h3&gt;
-&lt;p&gt;It is an often-stated rule of thumb that automated tests should never fail randomly because it makes failures difficult to diagnose and makes you likely to ignore the tests. Here however it is in the very nature of this test that it will fail randomly from time to time. What are we to do?&lt;/p&gt;
-&lt;p&gt;An easy solution would be to isolate these sorts of tests and run them separately from the deterministic ones so that we know exactly where the error occurred. Then, if there is a failure of the non-deterministic tests, the CI could just run them again. If &lt;code&gt;TOL&lt;/code&gt; is set so that a test failure is very rare, then any failure of these tests twice would practically indicate a failure of the algorithm to produce the theoretical results.&lt;/p&gt;
-&lt;h3&gt;Testing Absolute Tolerances&lt;/h3&gt;
-&lt;p&gt;It could be argued that what I presented here is a lot of work just to make an assertion that a simulation result is close to a known value. In other words, it's just a fancy way to test for absolute tolerances, and possibly is more complex than it needs to be. I can't say that I entirely disagree with this.&lt;/p&gt;
-&lt;p&gt;As an alternative, consider the following: if we run the simulation a few times we can get a sense of the variation in its output, and we can use these values to roughly set a tolerance that states by how much the simulated and theoretical results should differ. This is arguably faster than constructing the confidence intervals like we did above.&lt;/p&gt;
-&lt;p&gt;The value in the hypothesis testing approach is that you can know the probability of failure to a high degree of accuracy. Whether or not this is important probably depends on what you want to do, but it does provide you with a deeper understanding of the behavior of the simulation that might help debug difficult problems.&lt;/p&gt;
-&lt;h3&gt;Testing for Other Types of Errors&lt;/h3&gt;
-&lt;p&gt;There are certainly other problems in testing simulation code that are not covered here. The above approach won't tell you directly if you have entered an equation incorrectly. It also requires theoretical values for the summary statistics of the simulation's output. If you have a theory for these already, you might argue that a simulation would be superfluous.&lt;/p&gt;
-&lt;p&gt;If it's easy to implement automated tests for your simulation that are based on hypothesis testing, and if you expect the code to change often, then having a few of these sorts of tests will at least provide you a degree of confidence that everything is working as you expect as you make changes. And that is one of the goals of having automated tests: fearless refactoring.&lt;/p&gt;
-&lt;h3&gt;Testing the Frequency of Failures&lt;/h3&gt;
-&lt;p&gt;I stated often that with hypothesis testing we know how often the code should fail, but we never actually tested that. We could have run the simulation a large number of times and verified that the number of failures was approximately equal to the theoretical number of failures.&lt;/p&gt;
-&lt;p&gt;To my mind, it seems that this is just the exact same problem that was addressed above, but instead of testing summary statistics on the output values we test the number of failures. And since the number of failures will vary randomly, we would need a sampling distribution for this. So really this approach requires more CPU clock cycles to do the same thing because we need to run the simulation a large number of times.&lt;/p&gt;
-&lt;h2&gt;Summary&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;Automated testing of simulation code is different than testing business logic due to its stochastic nature and inability to be reduced to "rules"&lt;/li&gt;
-&lt;li&gt;We can formulate hypothesis tests to determine how often the simulation produces values that are farther than a given distance from what theory predicts&lt;/li&gt;
-&lt;li&gt;The hypothesis tests can be translated into test cases: accepting the null hypothesis means the test passes, whereas rejecting the null hypothesis means the test fails&lt;/li&gt;
-&lt;li&gt;Non-deterministic testing is useful when it is quick to implement and you expect to change the code often&lt;/li&gt;
-&lt;/ul&gt;</description><category>cameras</category><category>simulation</category><category>statistics</category><guid>https://kylemdouglass.com/posts/testing-simulation-code/</guid><pubDate>Tue, 21 May 2024 07:54:40 GMT</pubDate></item></channel></rss>
+&lt;p&gt;So it appears that Flir is indeed padding the 12-bit ADC data with 0's in its Mono16 format. But, somewhat counter-intuitively, &lt;em&gt;it is the four least significant bits that are the zero padding.&lt;/em&gt; I say this is counter-intuitive because I have another camera that pads the most significant bits, so that the maximum pixel value is really 2^N - 1, with N being the ADC's bit-depth.&lt;/p&gt;</description><category>cameras</category><category>computer vision</category><guid>https://kylemdouglass.com/posts/the-mono16-format-and-flir-cameras/</guid><pubDate>Tue, 27 Aug 2024 12:15:36 GMT</pubDate></item></channel></rss>

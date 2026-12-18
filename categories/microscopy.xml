@@ -3,7 +3,120 @@
 &lt;a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/"&gt;
 &lt;img alt="Creative Commons License BY-NC-SA"
 style="border-width:0; margin-bottom:12px;"
-src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png"&gt;&lt;/a&gt;</copyright><lastBuildDate>Fri, 06 Nov 2026 13:05:57 GMT</lastBuildDate><generator>Nikola (getnikola.com)</generator><docs>http://blogs.law.harvard.edu/tech/rss</docs><item><title>Literature Review: Clarification and Unification of the Obliquity Factor in Diffraction and Scattering Theories</title><link>https://kylemdouglass.com/posts/literature-review-clarification-and-unification-of-the-obliquity-factor-in-diffraction-and-scattering-theories/</link><dc:creator>Kyle M. Douglass</dc:creator><description>&lt;h4&gt;Citation&lt;/h4&gt;
+src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png"&gt;&lt;/a&gt;</copyright><lastBuildDate>Fri, 18 Dec 2026 15:11:11 GMT</lastBuildDate><generator>Nikola (getnikola.com)</generator><docs>http://blogs.law.harvard.edu/tech/rss</docs><item><title>Paraxial Design of a Bertrand Lens for Fourier Plane Imaging</title><link>https://kylemdouglass.com/posts/paraxial-design-of-a-bertrand-lens-for-fourier-plane-imaging/</link><dc:creator>Kyle M. Douglass</dc:creator><description>&lt;p&gt;Recent work in the lab has required me to perform quantitative imaging of the back focal plane (BFP) of a microscope objective. Traditionally, one uses a &lt;a href="https://en.wikipedia.org/wiki/Phase_telescope"&gt;Bertrand lens&lt;/a&gt; to do this. A Bertrand lens is really nothing fancy; it's just an extra lens inserted into the optical path of the microscope that forms an image of the BFP in the eyepiece or on the camera, rather than the sample. Microscopists often use one to align the annulus and phase rings for phase contrast imaging.&lt;/p&gt;
+&lt;p&gt;The microscope in question is a Zeiss Axio Observer 7. As it turns out, this task is harder than I expected for a few reasons:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;The microscope has a built-in Bertrand lens, but it images the BFP only through the eyepiece; I need a camera for quantitative imaging&lt;/li&gt;
+&lt;li&gt;The only unused camera port is the phototube right behind the eyepiece binoculars&lt;/li&gt;
+&lt;li&gt;I have limited space to work due to a live cell incubator built around the body of the microscope&lt;/li&gt;
+&lt;li&gt;The exact optical path is unknown to me&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Regardless, I need the measurements and decided that this would be a fun side project that should be easily accomplished in a few days of work.&lt;/p&gt;
+&lt;h2&gt;Possible Solutions to the Problem&lt;/h2&gt;
+&lt;p&gt;I approached the problem by first listing a few possible solutions.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Build a 4f system onto the side port.&lt;/strong&gt; This is probably the immediate solution that comes to mind to people working in optics labs, but in my case it's not a good one. The microscope is frequently used, so it can't be put out of commission for more than a day. I'd still need to swap in a camera between the 4f lenses to image the BFP and remove it to image the sample, and I don't really have enough space to build something big. Furthermore, I'd have to somehow make the whole setup light-tight. Overall, this approach brings along a lot of additional problems with it.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Attach a smart phone camera to the eyepiece and use the built-in Bertrand lens.&lt;/strong&gt; This one is appealing because it seems simple. But I didn't want to design a mechanical coupler to mount the phone to the eyepiece and iterate over refinements. Anyone who has tried to use their phone to image through an eyepiece knows it can be a pain to match the eyepiece pupil to the phone's camera. Plus, I don't know whether it's possible to adjust the settings on a phone's sensor so that intensity measurements are linear over signal levels. This means I'd have to attach a spare USB camera to the assembly instead, which isn't a big deal but is still worth considering.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Attach a camera to the binocular without an eyepiece.&lt;/strong&gt; With the eyepiece removed one can directly view the pupil by eye, and it's easier to attach a camera to the binocular head. But a sensor would still require a lens, and the image of the pupil is probably too small for quantitative imaging.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Build a Bertrand lens and sensor assembly and attach it to the phototube.&lt;/strong&gt; This is the approach I decided upon, mostly because I can use standard optomechanics to build the assembly directly onto a port that's already intended for a camera. Plus, the vertical orientation of the phototube affords about 15 or 16 cm of depth before I hit the ceiling of the incubator.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3&gt;Back focal plane, pupil plane, or Fourier plane?&lt;/h3&gt;
+&lt;p&gt;Before proceeding, I think it's a good idea to clear up some confusion between similar terms. I often see BFP and pupil used interchangeably in microscopy, but these aren't really the same thing. The BFP is the plane where parallel rays leaving the sample are brought to a focus. The pupil, on the other hand, corresponds to the objective's aperture stop. It is the aperture (or image of the aperture) that most limits the angle of the &lt;a href="https://spie.org/publications/spie-publication-resources/optipedia-free-optics-information/pm92_161_marginal_chief_rays"&gt;marginal ray&lt;/a&gt;. Now, the two are colocated &lt;strong&gt;in the paraxial limit and when the objective lens is object-space telecentric;&lt;/strong&gt; most modern objectives are object-space telecentric by design. At high NA, which is the case for most of the imaging that I am concerned with, the pupil changes shape and position across the field, and the focal plane becomes a curved surface&lt;sup id="fnref:1"&gt;&lt;a class="footnote-ref" href="https://kylemdouglass.com/posts/paraxial-design-of-a-bertrand-lens-for-fourier-plane-imaging/#fn:1"&gt;1&lt;/a&gt;&lt;/sup&gt;. So asking whether the pupil and BFP are in the same axial plane becomes a bit ambiguous.&lt;/p&gt;
+&lt;p&gt;My application is primarily about resolving the angular spectrum components emitted from the sample. For this reason and the ambiguity above, I choose the term Fourier plane to refer to the plane I wish to image for the rest of this post. It is, for practical purposes, the same as the objective's BFP.&lt;/p&gt;
+&lt;h2&gt;The Paraxial Model&lt;/h2&gt;
+&lt;p&gt;The primary consideration in this design is where to put the Bertrand lens and the camera. To better understand the problem, I've made the following illustration of the paraxial design of the Fourier plane imaging system. &lt;strong&gt;The illustration is not drawn to scale.&lt;/strong&gt;&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src="https://kylemdouglass.com/images/bertrand-lens-design.png"&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;Positive lenses are drawn as vertical lines capped by arrowheads, and their focal lengths \( f_i \) are drawn as thin, horizontal arrows. The sample/image and Fourier conjugate planes are the dotted and dashed vertical lines, respectively. The intermediate Fourier plane is drawn in gray to denote that, in this example, it is a virtual image.&lt;/p&gt;
+&lt;p&gt;The purpose of this system is to form an image of the objective's Fourier plane on the sensor.&lt;/p&gt;
+&lt;p&gt;The distance between the objective and tube lenses is, in general, not equal to the sum of their focal lengths in a widefield microscope. This is denoted by the variable \( z_o \), which represents the distance between their focal points. &lt;/p&gt;
+&lt;p&gt;As a result of this configuration, a (possibly virtual) image of the Fourier plane is formed a distance \( z_p \) from the tube lens image plane. The Bertrand lens then forms a real image of the Fourier plane image on the sensor a distance \( z_p' \) from its back focal plane.&lt;/p&gt;
+&lt;h3&gt;Intermediate Fourier Plane Location&lt;/h3&gt;
+&lt;p&gt;The thin lens equation determines the location of the intermediate image of the Fourier plane, \( z_p \). First, let \( s = f_{TL} + z_o \) represent the distance of the objective's Fourier plane from the tube lens. \( z_o \) is negative in the illustration. Its image is formed at a distance&lt;/p&gt;
+&lt;p&gt;$$\begin{eqnarray}
+s' &amp;amp;=&amp;amp; \left( \frac{1}{f_{TL}} - \frac{1}{s}\right)^{-1} \\
+   &amp;amp;=&amp;amp; \left( \frac{1}{f_{TL}} - \frac{1}{f_{TL} + z_o}\right)^{-1}
+\end{eqnarray}$$&lt;/p&gt;
+&lt;p&gt;from the tube lens. As a sanity check, the focal planes overlap when \( z_o = 0 \) and the image of the Fourier plane is formed at infinity.&lt;/p&gt;
+&lt;p&gt;Next, the distance (relative to the tube lens) between the intermediate sample and Fourier image planes, \( z_p \), is determined by the equation&lt;/p&gt;
+&lt;p&gt;$$\begin{eqnarray}
+s' &amp;amp;=&amp;amp; f_{TL} + z_p \\
+\left( \frac{1}{f_{TL}} - \frac{1}{f_{TL} + z_o}\right)^{-1} &amp;amp;=&amp;amp; f_{TL} + z_p
+\end{eqnarray}$$&lt;/p&gt;
+&lt;p&gt;or&lt;/p&gt;
+&lt;p&gt;$$\begin{eqnarray}
+z_p &amp;amp;=&amp;amp; \left( \frac{1}{f_{TL}} - \frac{1}{f_{TL} + z_o}\right)^{-1} - f_{TL} \\
+    &amp;amp;=&amp;amp; f_{TL}^2 / z_o. 
+\end{eqnarray}$$&lt;/p&gt;
+&lt;p&gt;so that the intermediate Fourier plane image is located at a distance \( f_{TL}^2 / z_o \) from the intermediate sample plane image.&lt;/p&gt;
+&lt;h3&gt;Final Fourier Plane Image Location&lt;/h3&gt;
+&lt;p&gt;The location of the last Fourier plane conjugate image is determined by reapplying the thin lens equation, this time using the intermediate Fourier plane image as the object and the Bertrand lens focal length. Let \( z_B \) represent the distance from the focal plane of the tube lens to the focal plane of the Bertrand lens. In this sense, \(z_B \) is analogous to \( z_o \), but for the tube lens/Bertrand lens spacing. Then the object distance for the Bertrand lens is \( f_B + z_B - z_p \). The image location after the Bertrand lens is&lt;/p&gt;
+&lt;p&gt;$$
+f_B + z_p' = \left[ \frac{1}{f_B} - \frac{1}{ f_B + z_B - z_p } \right]^{-1}.
+$$&lt;/p&gt;
+&lt;p&gt;Solving for \( z_p' \) and substituting in the previous expression for \( z_p \), I find&lt;/p&gt;
+&lt;p&gt;$$
+z_p' = \frac{f_B^2}{z_B - f_{TL}^2 / z_o}.
+$$&lt;/p&gt;
+&lt;h3&gt;Magnification&lt;/h3&gt;
+&lt;p&gt;The magnification of the Fourier plane on the sensor is the product of the intermediate magnifications.&lt;/p&gt;
+&lt;p&gt;$$
+M_1 = -\frac{f_{TL} + z_p}{f_{TL} + z_o}
+$$&lt;/p&gt;
+&lt;p&gt;Substitute in \( z_p = f_{TL}^2 / z_o \) and reduce to get&lt;/p&gt;
+&lt;p&gt;$$
+M_1 = -\frac{f_{TL}}{z_o}.
+$$&lt;/p&gt;
+&lt;p&gt;Similarly, the magnification of the virtual, intermediate Fourier plane image by the Bertrand lens is&lt;/p&gt;
+&lt;p&gt;$$
+M_2 = -\frac{f_B}{z_B - z_p}.
+$$&lt;/p&gt;
+&lt;p&gt;The total magnification after simplification is a function of both \( z_o \) and \( z_B \).&lt;/p&gt;
+&lt;p&gt;$$
+M = \frac{f_{TL} f_B}{z_o z_B - f_{TL}^2}
+$$&lt;/p&gt;
+&lt;h2&gt;The Paraxial Design&lt;/h2&gt;
+&lt;h3&gt;Constraints&lt;/h3&gt;
+&lt;h4&gt;System Length&lt;/h4&gt;
+&lt;p&gt;Ok, so I have a paraxial model of the Bertrand lens assembly, including where to put the sensor and the overall magnification of the Fourier plane. But how exactly can this model help me?&lt;/p&gt;
+&lt;p&gt;First, consider that there is only about 15 or 16 cm of depth in which the assembly can fit.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img width="50%" src="https://kylemdouglass.com/images/phototube-working-depth.jpg"&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;Second, I don't actually know the objective/tube lens separation distance, meaning that \( z_o \) is unknown.&lt;/p&gt;
+&lt;p&gt;The approach I will take is to pick focal lengths of commonly available lenses for \( f_B \) and estimate the assembly length over a range of plausible objective/tube lens separations.&lt;/p&gt;
+&lt;p&gt;The distance from the intermediate image plane to the sensor is&lt;/p&gt;
+&lt;p&gt;$$L = z_B + 2f_B + z_p', \qquad z_p' = \frac{f_B^2}{z_B - z_p}.$$&lt;/p&gt;
+&lt;p&gt;\( z_B \), the distance from the intermediate sample image plane to the front focal plane of the Bertrand lens, is assumed 0 for now. It should also determine higher order performance metrics, such as aberrations and vignetting, so I will look into varying it later.&lt;/p&gt;
+&lt;h4&gt;Image Size&lt;/h4&gt;
+&lt;p&gt;Next, I'd like to know how large the Fourier plane image is so that I can select an appropriate sensor. I really like the &lt;a href="https://www.raspberrypi.com/products/raspberry-pi-high-quality-camera/"&gt;Raspberry Pi High Quality Camera&lt;/a&gt; and will use it for this project because I keep several on hand. The chip's short side has a length of 4.71 mm, so I need the image to be less than this size.&lt;/p&gt;
+&lt;p&gt;The real diameter of the objective's Fourier plane is \( D = 2 \text{NA} f_{TL} / M_{OBJ} \), where \( \text{NA} \) is the numerical aperture and \( M_{OBJ} \) the magnification of the objective. I will be using a 63x, 1.4 NA objective in this project. Zeiss tube lenses have a focal length of 165 mm.&lt;/p&gt;
+&lt;h3&gt;The Results&lt;/h3&gt;
+&lt;p&gt;Below is a plot of the paraxial system length vs. \( z_p \) for Bertrand lenses of two different focal lengths. I chose \( z_p \) instead of \( z_o \) because I don't know what relay lenses are present in the system and because \( z_p \) is measurable from the phototube port. (Though the measurement requires me to have already built the assembly. Chicken and egg, I suppose.) The range covers virtual images only. At \( z_p = -165 \) mm the objective's Fourier plane lies at the tube lens, and as \( z_p \to -\infty \) the objective and tube lens focal planes coincide.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src="https://kylemdouglass.com/images/bertrand-lens-system-length.png"&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;And what follows is a plot of the ratio of the Fourier plane image's diameter to the length of the short side of the chip for two different values of the Bertrand lens position. At \( z_B = 0 \), the magnification is a constant and not terribly interesting.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src="https://kylemdouglass.com/images/bertrand-lens-magnification.png"&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;Clearly the 50 mm lens satisfies the system length requirements and has about 3 cm to 5 cm of tolerance to accommodate real lens thicknesses, the camera, and the C-mount offset distance of 17.5 mm from the tube adapter's flange. The 75 mm lens, on the other hand, leads to assemblies that are too long. Even if I reduce \( z_B \), the assembly almost certainly will not fit across the full range of possible values for the objective/tube lens offset when I take into account the C-mount image plane offset and real component thicknesses.&lt;/p&gt;
+&lt;p&gt;In terms of magnification, the 75 mm lens is slightly better because it produces larger images, but the 50 mm lens still spans about half the chip's short side and leaves a lot of room for adjustments.&lt;/p&gt;
+&lt;h2&gt;Conclusion&lt;/h2&gt;
+&lt;p&gt;I will go with a 50 mm Bertrand lens for this design because the 75 mm lens likely won't fit. The main uncertainty now is how this lens will perform in a real design. 50 mm is not a long focal length, so I anticipate both geometric and chromatic aberrations to be significant. I also would like to check the real system length before building the assembly to ensure it can fit within the available space.&lt;/p&gt;
+&lt;div class="footnote"&gt;
+&lt;hr&gt;
+&lt;ol&gt;
+&lt;li id="fn:1"&gt;
+&lt;p&gt;See Figure 2 of the excellent paper entitled "Comparative analysis of imaging configurations and objectives for Fourier microscopy" &lt;a href="https://doi.org/10.48550/arXiv.1507.04037"&gt;https://doi.org/10.48550/arXiv.1507.04037&lt;/a&gt; &lt;a class="footnote-backref" href="https://kylemdouglass.com/posts/paraxial-design-of-a-bertrand-lens-for-fourier-plane-imaging/#fnref:1" title="Jump back to footnote 1 in the text"&gt;↩&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/div&gt;</description><category>lens design</category><category>microscopy</category><guid>https://kylemdouglass.com/posts/paraxial-design-of-a-bertrand-lens-for-fourier-plane-imaging/</guid><pubDate>Fri, 18 Dec 2026 15:10:37 GMT</pubDate></item><item><title>Literature Review: Clarification and Unification of the Obliquity Factor in Diffraction and Scattering Theories</title><link>https://kylemdouglass.com/posts/literature-review-clarification-and-unification-of-the-obliquity-factor-in-diffraction-and-scattering-theories/</link><dc:creator>Kyle M. Douglass</dc:creator><description>&lt;h4&gt;Citation&lt;/h4&gt;
 &lt;p&gt;&lt;a href="https://doi.org/10.1364/JOSAA.34.001738"&gt;Yijun Bao and Thomas K. Gaylord, "Clarification and Unification of the Obliquity Factor in Diffraction and Scattering Theories: Discussion,"  J. Opt. Soc. Am. A 34, 1738-1745 (2017)&lt;/a&gt;&lt;/p&gt;
 &lt;h4&gt;Abstract&lt;/h4&gt;
 &lt;blockquote&gt;

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html prefix="og: http://ogp.me/ns# article: http://ogp.me/ns/article#
+" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="I discuss the paraxial design of a Bertrand lens for Fourier plane imaging.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paraxial Design of a Bertrand Lens for Fourier Plane Imaging | Kyle M. Douglass</title>
+<link href="../../assets/css/all-nocdn.css" rel="stylesheet" type="text/css">
+<meta name="theme-color" content="#5670d4">
+<meta name="generator" content="Nikola (getnikola.com)">
+<link rel="alternate" type="application/rss+xml" title="RSS" hreflang="en" href="../../rss.xml">
+<link rel="canonical" href="https://kylemdouglass.com/posts/paraxial-design-of-a-bertrand-lens-for-fourier-plane-imaging/">
+<!--[if lt IE 9]><script src="../../assets/js/html5.js"></script><![endif]--><meta name="author" content="Kyle M. Douglass">
+<link rel="prev" href="../foreshortening-of-emitters-and-lamberts-cosine-law/" title="Foreshortening of Emitters and Lambert's Cosine Law" type="text/html">
+<meta property="og:site_name" content="Kyle M. Douglass">
+<meta property="og:title" content="Paraxial Design of a Bertrand Lens for Fourier Plane Imaging">
+<meta property="og:url" content="https://kylemdouglass.com/posts/paraxial-design-of-a-bertrand-lens-for-fourier-plane-imaging/">
+<meta property="og:description" content="I discuss the paraxial design of a Bertrand lens for Fourier plane imaging.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-18T16:10:37+01:00">
+<meta property="article:tag" content="lens design">
+<meta property="article:tag" content="microscopy">
+</head>
+<body>
+<a href="#content" class="sr-only sr-only-focusable">Skip to main content</a>
+
+<!-- Menubar -->
+
+<nav class="navbar navbar-expand-md static-top mb-4
+navbar-dark
+bg-dark
+"><div class="container">
+<!-- This keeps the margins nice -->
+        <a class="navbar-brand" href="../../">
+
+            <span id="blog-title">Kyle M. Douglass</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#bs-navbar" aria-controls="bs-navbar" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="bs-navbar">
+            <ul class="navbar-nav mr-auto">
+<li class="nav-item">
+<a href="../../pages/portfolio/" class="nav-link">Portfolio</a>
+                </li>
+<li class="nav-item">
+<a href="../../archive.html" class="nav-link">Archive</a>
+                </li>
+<li class="nav-item">
+<a href="../../categories/" class="nav-link">Tags</a>
+                </li>
+<li class="nav-item">
+<a href="../../rss.xml" class="nav-link">RSS feed</a>
+                </li>
+<li class="nav-item">
+<a href="https://kmdouglass.github.io/" class="nav-link">Old Blog</a>
+
+                
+            </li>
+</ul>
+<ul class="navbar-nav navbar-right">
+<li class="nav-item">
+    <a href="index.md" id="sourcelink" class="nav-link">Source</a>
+    </li>
+
+
+                
+            </ul>
+</div>
+<!-- /.navbar-collapse -->
+    </div>
+<!-- /.container -->
+</nav><!-- End of Menubar --><div class="container" id="content" role="main">
+    <div class="body-content">
+        <!--Body content-->
+        
+        
+        
+<article class="post-text h-entry hentry postpage" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title" itemprop="headline name"><a href="." class="u-url">Paraxial Design of a Bertrand Lens for Fourier Plane Imaging</a></h1>
+
+        <div class="metadata">
+            <p class="byline author vcard p-author h-card"><span class="byline-name fn p-name" itemprop="author">
+                    Kyle M. Douglass
+            </span></p>
+            <p class="dateline">
+            <a href="." rel="bookmark">
+            <time class="published dt-published" datetime="2026-12-18T16:10:37+01:00" itemprop="datePublished" title="2026-12-18 16:10">2026-12-18 16:10</time></a>
+            </p>
+                <p class="commentline">
+    
+    <a href="#disqus_thread" data-disqus-identifier="cache/posts/paraxial-design-of-a-bertrand-lens-for-fourier-plane-imaging.html">Comments</a>
+
+
+            
+        </p>
+<p class="sourceline"><a href="index.md" class="sourcelink">Source</a></p>
+
+        </div>
+        
+
+    </header><div class="e-content entry-content" itemprop="articleBody text">
+    <p>Recent work in the lab has required me to perform quantitative imaging of the back focal plane (BFP) of a microscope objective. Traditionally, one uses a <a href="https://en.wikipedia.org/wiki/Phase_telescope">Bertrand lens</a> to do this. A Bertrand lens is really nothing fancy; it's just an extra lens inserted into the optical path of the microscope that forms an image of the BFP in the eyepiece or on the camera, rather than the sample. Microscopists often use one to align the annulus and phase rings for phase contrast imaging.</p>
+<p>The microscope in question is a Zeiss Axio Observer 7. As it turns out, this task is harder than I expected for a few reasons:</p>
+<ol>
+<li>The microscope has a built-in Bertrand lens, but it images the BFP only through the eyepiece; I need a camera for quantitative imaging</li>
+<li>The only unused camera port is the phototube right behind the eyepiece binoculars</li>
+<li>I have limited space to work due to a live cell incubator built around the body of the microscope</li>
+<li>The exact optical path is unknown to me</li>
+</ol>
+<p>Regardless, I need the measurements and decided that this would be a fun side project that should be easily accomplished in a few days of work.</p>
+<h2>Possible Solutions to the Problem</h2>
+<p>I approached the problem by first listing a few possible solutions.</p>
+<ol>
+<li>
+<strong>Build a 4f system onto the side port.</strong> This is probably the immediate solution that comes to mind to people working in optics labs, but in my case it's not a good one. The microscope is frequently used, so it can't be put out of commission for more than a day. I'd still need to swap in a camera between the 4f lenses to image the BFP and remove it to image the sample, and I don't really have enough space to build something big. Furthermore, I'd have to somehow make the whole setup light-tight. Overall, this approach brings along a lot of additional problems with it.</li>
+<li>
+<strong>Attach a smart phone camera to the eyepiece and use the built-in Bertrand lens.</strong> This one is appealing because it seems simple. But I didn't want to design a mechanical coupler to mount the phone to the eyepiece and iterate over refinements. Anyone who has tried to use their phone to image through an eyepiece knows it can be a pain to match the eyepiece pupil to the phone's camera. Plus, I don't know whether it's possible to adjust the settings on a phone's sensor so that intensity measurements are linear over signal levels. This means I'd have to attach a spare USB camera to the assembly instead, which isn't a big deal but is still worth considering.</li>
+<li>
+<strong>Attach a camera to the binocular without an eyepiece.</strong> With the eyepiece removed one can directly view the pupil by eye, and it's easier to attach a camera to the binocular head. But a sensor would still require a lens, and the image of the pupil is probably too small for quantitative imaging.</li>
+<li>
+<strong>Build a Bertrand lens and sensor assembly and attach it to the phototube.</strong> This is the approach I decided upon, mostly because I can use standard optomechanics to build the assembly directly onto a port that's already intended for a camera. Plus, the vertical orientation of the phototube affords about 15 or 16 cm of depth before I hit the ceiling of the incubator.</li>
+</ol>
+<h3>Back focal plane, pupil plane, or Fourier plane?</h3>
+<p>Before proceeding, I think it's a good idea to clear up some confusion between similar terms. I often see BFP and pupil used interchangeably in microscopy, but these aren't really the same thing. The BFP is the plane where parallel rays leaving the sample are brought to a focus. The pupil, on the other hand, corresponds to the objective's aperture stop. It is the aperture (or image of the aperture) that most limits the angle of the <a href="https://spie.org/publications/spie-publication-resources/optipedia-free-optics-information/pm92_161_marginal_chief_rays">marginal ray</a>. Now, the two are colocated <strong>in the paraxial limit and when the objective lens is object-space telecentric;</strong> most modern objectives are object-space telecentric by design. At high NA, which is the case for most of the imaging that I am concerned with, the pupil changes shape and position across the field, and the focal plane becomes a curved surface<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>. So asking whether the pupil and BFP are in the same axial plane becomes a bit ambiguous.</p>
+<p>My application is primarily about resolving the angular spectrum components emitted from the sample. For this reason and the ambiguity above, I choose the term Fourier plane to refer to the plane I wish to image for the rest of this post. It is, for practical purposes, the same as the objective's BFP.</p>
+<h2>The Paraxial Model</h2>
+<p>The primary consideration in this design is where to put the Bertrand lens and the camera. To better understand the problem, I've made the following illustration of the paraxial design of the Fourier plane imaging system. <strong>The illustration is not drawn to scale.</strong></p>
+<figure><img src="../../images/bertrand-lens-design.png"></figure><p>Positive lenses are drawn as vertical lines capped by arrowheads, and their focal lengths \( f_i \) are drawn as thin, horizontal arrows. The sample/image and Fourier conjugate planes are the dotted and dashed vertical lines, respectively. The intermediate Fourier plane is drawn in gray to denote that, in this example, it is a virtual image.</p>
+<p>The purpose of this system is to form an image of the objective's Fourier plane on the sensor.</p>
+<p>The distance between the objective and tube lenses is, in general, not equal to the sum of their focal lengths in a widefield microscope. This is denoted by the variable \( z_o \), which represents the distance between their focal points. </p>
+<p>As a result of this configuration, a (possibly virtual) image of the Fourier plane is formed a distance \( z_p \) from the tube lens image plane. The Bertrand lens then forms a real image of the Fourier plane image on the sensor a distance \( z_p' \) from its back focal plane.</p>
+<h3>Intermediate Fourier Plane Location</h3>
+<p>The thin lens equation determines the location of the intermediate image of the Fourier plane, \( z_p \). First, let \( s = f_{TL} + z_o \) represent the distance of the objective's Fourier plane from the tube lens. \( z_o \) is negative in the illustration. Its image is formed at a distance</p>
+<p>$$\begin{eqnarray}
+s' &amp;=&amp; \left( \frac{1}{f_{TL}} - \frac{1}{s}\right)^{-1} \\
+   &amp;=&amp; \left( \frac{1}{f_{TL}} - \frac{1}{f_{TL} + z_o}\right)^{-1}
+\end{eqnarray}$$</p>
+<p>from the tube lens. As a sanity check, the focal planes overlap when \( z_o = 0 \) and the image of the Fourier plane is formed at infinity.</p>
+<p>Next, the distance (relative to the tube lens) between the intermediate sample and Fourier image planes, \( z_p \), is determined by the equation</p>
+<p>$$\begin{eqnarray}
+s' &amp;=&amp; f_{TL} + z_p \\
+\left( \frac{1}{f_{TL}} - \frac{1}{f_{TL} + z_o}\right)^{-1} &amp;=&amp; f_{TL} + z_p
+\end{eqnarray}$$</p>
+<p>or</p>
+<p>$$\begin{eqnarray}
+z_p &amp;=&amp; \left( \frac{1}{f_{TL}} - \frac{1}{f_{TL} + z_o}\right)^{-1} - f_{TL} \\
+    &amp;=&amp; f_{TL}^2 / z_o. 
+\end{eqnarray}$$</p>
+<p>so that the intermediate Fourier plane image is located at a distance \( f_{TL}^2 / z_o \) from the intermediate sample plane image.</p>
+<h3>Final Fourier Plane Image Location</h3>
+<p>The location of the last Fourier plane conjugate image is determined by reapplying the thin lens equation, this time using the intermediate Fourier plane image as the object and the Bertrand lens focal length. Let \( z_B \) represent the distance from the focal plane of the tube lens to the focal plane of the Bertrand lens. In this sense, \(z_B \) is analogous to \( z_o \), but for the tube lens/Bertrand lens spacing. Then the object distance for the Bertrand lens is \( f_B + z_B - z_p \). The image location after the Bertrand lens is</p>
+<p>$$
+f_B + z_p' = \left[ \frac{1}{f_B} - \frac{1}{ f_B + z_B - z_p } \right]^{-1}.
+$$</p>
+<p>Solving for \( z_p' \) and substituting in the previous expression for \( z_p \), I find</p>
+<p>$$
+z_p' = \frac{f_B^2}{z_B - f_{TL}^2 / z_o}.
+$$</p>
+<h3>Magnification</h3>
+<p>The magnification of the Fourier plane on the sensor is the product of the intermediate magnifications.</p>
+<p>$$
+M_1 = -\frac{f_{TL} + z_p}{f_{TL} + z_o}
+$$</p>
+<p>Substitute in \( z_p = f_{TL}^2 / z_o \) and reduce to get</p>
+<p>$$
+M_1 = -\frac{f_{TL}}{z_o}.
+$$</p>
+<p>Similarly, the magnification of the virtual, intermediate Fourier plane image by the Bertrand lens is</p>
+<p>$$
+M_2 = -\frac{f_B}{z_B - z_p}.
+$$</p>
+<p>The total magnification after simplification is a function of both \( z_o \) and \( z_B \).</p>
+<p>$$
+M = \frac{f_{TL} f_B}{z_o z_B - f_{TL}^2}
+$$</p>
+<h2>The Paraxial Design</h2>
+<h3>Constraints</h3>
+<h4>System Length</h4>
+<p>Ok, so I have a paraxial model of the Bertrand lens assembly, including where to put the sensor and the overall magnification of the Fourier plane. But how exactly can this model help me?</p>
+<p>First, consider that there is only about 15 or 16 cm of depth in which the assembly can fit.</p>
+<figure><img width="50%" src="../../images/phototube-working-depth.jpg"></figure><p>Second, I don't actually know the objective/tube lens separation distance, meaning that \( z_o \) is unknown.</p>
+<p>The approach I will take is to pick focal lengths of commonly available lenses for \( f_B \) and estimate the assembly length over a range of plausible objective/tube lens separations.</p>
+<p>The distance from the intermediate image plane to the sensor is</p>
+<p>$$L = z_B + 2f_B + z_p', \qquad z_p' = \frac{f_B^2}{z_B - z_p}.$$</p>
+<p>\( z_B \), the distance from the intermediate sample image plane to the front focal plane of the Bertrand lens, is assumed 0 for now. It should also determine higher order performance metrics, such as aberrations and vignetting, so I will look into varying it later.</p>
+<h4>Image Size</h4>
+<p>Next, I'd like to know how large the Fourier plane image is so that I can select an appropriate sensor. I really like the <a href="https://www.raspberrypi.com/products/raspberry-pi-high-quality-camera/">Raspberry Pi High Quality Camera</a> and will use it for this project because I keep several on hand. The chip's short side has a length of 4.71 mm, so I need the image to be less than this size.</p>
+<p>The real diameter of the objective's Fourier plane is \( D = 2 \text{NA} f_{TL} / M_{OBJ} \), where \( \text{NA} \) is the numerical aperture and \( M_{OBJ} \) the magnification of the objective. I will be using a 63x, 1.4 NA objective in this project. Zeiss tube lenses have a focal length of 165 mm.</p>
+<h3>The Results</h3>
+<p>Below is a plot of the paraxial system length vs. \( z_p \) for Bertrand lenses of two different focal lengths. I chose \( z_p \) instead of \( z_o \) because I don't know what relay lenses are present in the system and because \( z_p \) is measurable from the phototube port. (Though the measurement requires me to have already built the assembly. Chicken and egg, I suppose.) The range covers virtual images only. At \( z_p = -165 \) mm the objective's Fourier plane lies at the tube lens, and as \( z_p \to -\infty \) the objective and tube lens focal planes coincide.</p>
+<figure><img src="../../images/bertrand-lens-system-length.png"></figure><p>And what follows is a plot of the ratio of the Fourier plane image's diameter to the length of the short side of the chip for two different values of the Bertrand lens position. At \( z_B = 0 \), the magnification is a constant and not terribly interesting.</p>
+<figure><img src="../../images/bertrand-lens-magnification.png"></figure><p>Clearly the 50 mm lens satisfies the system length requirements and has about 3 cm to 5 cm of tolerance to accommodate real lens thicknesses, the camera, and the C-mount offset distance of 17.5 mm from the tube adapter's flange. The 75 mm lens, on the other hand, leads to assemblies that are too long. Even if I reduce \( z_B \), the assembly almost certainly will not fit across the full range of possible values for the objective/tube lens offset when I take into account the C-mount image plane offset and real component thicknesses.</p>
+<p>In terms of magnification, the 75 mm lens is slightly better because it produces larger images, but the 50 mm lens still spans about half the chip's short side and leaves a lot of room for adjustments.</p>
+<h2>Conclusion</h2>
+<p>I will go with a 50 mm Bertrand lens for this design because the 75 mm lens likely won't fit. The main uncertainty now is how this lens will perform in a real design. 50 mm is not a long focal length, so I anticipate both geometric and chromatic aberrations to be significant. I also would like to check the real system length before building the assembly to ensure it can fit within the available space.</p>
+<div class="footnote">
+<hr>
+<ol>
+<li id="fn:1">
+<p>See Figure 2 of the excellent paper entitled "Comparative analysis of imaging configurations and objectives for Fourier microscopy" <a href="https://doi.org/10.48550/arXiv.1507.04037">https://doi.org/10.48550/arXiv.1507.04037</a> <a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">↩</a></p>
+</li>
+</ol>
+</div>
+    </div>
+    <aside class="postpromonav"><nav><ul itemprop="keywords" class="tags">
+<li><a class="tag p-category" href="../../categories/lens-design/" rel="tag">lens design</a></li>
+            <li><a class="tag p-category" href="../../categories/microscopy/" rel="tag">microscopy</a></li>
+        </ul>
+<ul class="pager hidden-print">
+<li class="previous">
+                <a href="../foreshortening-of-emitters-and-lamberts-cosine-law/" rel="prev" title="Foreshortening of Emitters and Lambert's Cosine Law">Previous post</a>
+            </li>
+        </ul></nav></aside><section class="comments hidden-print"><h2>Comments</h2>
+        
+    
+        <div id="disqus_thread"></div>
+        <script>
+        var disqus_shortname ="nikolademo",
+            disqus_url="https://kylemdouglass.com/posts/paraxial-design-of-a-bertrand-lens-for-fourier-plane-imaging/",
+        disqus_title="Paraxial Design of a Bertrand Lens for Fourier Plane Imaging",
+        disqus_identifier="cache/posts/paraxial-design-of-a-bertrand-lens-for-fourier-plane-imaging.html",
+        disqus_config = function () {
+            this.language = "en";
+        };
+        (function() {
+            var dsq = document.createElement('script'); dsq.async = true;
+            dsq.src = 'https://' + disqus_shortname + '.disqus.com/embed.js';
+            (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+        })();
+    </script><noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments powered by Disqus.</a>
+</noscript>
+    <a href="https://disqus.com" class="dsq-brlink" rel="nofollow">Comments powered by <span class="logo-disqus">Disqus</span></a>
+
+
+        </section><script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML" integrity="sha384-3lJUsx1TJHt7BA4udB5KPnDrlkO8T6J6v/op7ui0BbCjvZ9WqV4Xm6DTP6kQ/iBH" crossorigin="anonymous"></script><script type="text/x-mathjax-config">
+        MathJax.Hub.Config({tex2jax: {inlineMath: [['$latex ','$'], ['\\(','\\)']]}});
+        </script></article><script>var disqus_shortname="nikolademo";(function(){var a=document.createElement("script");a.async=true;a.src="https://"+disqus_shortname+".disqus.com/count.js";(document.getElementsByTagName("head")[0]||document.getElementsByTagName("body")[0]).appendChild(a)}());</script><!--End of body content--><footer id="footer">
+            Contents © 2026         <a href="mailto:kyle.m.douglass@gmail.com">Kyle M. Douglass</a> - Powered by         <a href="https://getnikola.com" rel="nofollow">Nikola</a>         
+<a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+<img alt="Creative Commons License BY-NC-SA" style="border-width:0; margin-bottom:12px;" src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png"></a>
+            
+            
+        </footer>
+</div>
+</div>
+
+
+        <script src="../../assets/js/all-nocdn.js"></script><script>
+    baguetteBox.run('div#content', {
+        ignoreClass: 'islink',
+        captions: function(element){var i=element.getElementsByTagName('img')[0];return i===undefined?'':i.alt;}});
+    </script>
+</body>
+</html>

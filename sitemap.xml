@@ -23,11 +23,11 @@
  </url>
  <url>
   <loc>https://kylemdouglass.com/archive.html</loc>
-  <lastmod>2026-10-09T12:23:00Z</lastmod>
+  <lastmod>2026-12-18T10:42:00Z</lastmod>
  </url>
  <url>
   <loc>https://kylemdouglass.com/categories/</loc>
-  <lastmod>2026-10-09T13:35:00Z</lastmod>
+  <lastmod>2026-12-18T14:57:00Z</lastmod>
  </url>
  <url>
   <loc>https://kylemdouglass.com/categories/3d-printing/</loc>
@@ -154,6 +154,10 @@
   <lastmod>2026-10-09T13:35:00Z</lastmod>
  </url>
  <url>
+  <loc>https://kylemdouglass.com/categories/lens-design/</loc>
+  <lastmod>2026-12-18T14:57:00Z</lastmod>
+ </url>
+ <url>
   <loc>https://kylemdouglass.com/categories/mathematics/</loc>
   <lastmod>2025-07-07T08:34:00Z</lastmod>
  </url>
@@ -231,7 +235,7 @@
  </url>
  <url>
   <loc>https://kylemdouglass.com/index-2.html</loc>
-  <lastmod>2026-11-06T13:05:00Z</lastmod>
+  <lastmod>2026-12-18T10:42:00Z</lastmod>
  </url>
  <url>
   <loc>https://kylemdouglass.com/pages/portfolio/</loc>
@@ -316,6 +320,10 @@
  <url>
   <loc>https://kylemdouglass.com/posts/meta-biophysics-of-the-cell/</loc>
   <lastmod>2025-01-06T08:30:00Z</lastmod>
+ </url>
+ <url>
+  <loc>https://kylemdouglass.com/posts/paraxial-design-of-a-bertrand-lens-for-fourier-plane-imaging/</loc>
+  <lastmod>2026-12-18T10:42:00Z</lastmod>
  </url>
  <url>
   <loc>https://kylemdouglass.com/posts/persist-internet-connection-sharing-after-reboot/</loc>
